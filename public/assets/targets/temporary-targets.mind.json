@@ -3,9 +3,9 @@
   "set": "temporary",
   "mindUrl": "/assets/targets/temporary-targets.mind",
   "mindArVersion": "1.2.5",
-  "compiledAt": "2026-11-24T21:58:53.844Z",
-  "mindBytes": 4621882,
-  "mindSha256": "8e46c0b9169d76ed5ad8f4905959c06272f4c53349296259eadcc7e14b803a5d",
+  "compiledAt": "2026-12-11T02:49:37.068Z",
+  "mindBytes": 4699395,
+  "mindSha256": "0b11e270e011e14a790315b8561d359b768c604f462502c78b824730c8d44e98",
   "targets": [
     {
       "targetIndex": 0,
@@ -13,7 +13,7 @@
       "image": "/assets/targets/temporary/01-pizza-pecahan-biasa.png",
       "width": 1000,
       "height": 1400,
-      "sha256": "fd75262ad85f7adfde8934b2373e476887bc1c1bce1a29d5805d85f53a49d566"
+      "sha256": "447ade7f66428e6312f4e0d2d6714a3f08293c5693930a3d32d291229a17a3d4"
     },
     {
       "targetIndex": 1,
@@ -21,7 +21,7 @@
       "image": "/assets/targets/temporary/02-susu-pecahan-campuran.png",
       "width": 1000,
       "height": 1400,
-      "sha256": "3cc5e5a3639a5253a177b70466d89043c8a7261b0512898d437e59e8185fd104"
+      "sha256": "fdf7d27a1f4541f0b609ef9a215a78d840855097e076e2633fbf5c2b36f4a134"
     },
     {
       "targetIndex": 2,
@@ -29,7 +29,7 @@
       "image": "/assets/targets/temporary/03-piring-buah-desimal.png",
       "width": 1000,
       "height": 1400,
-      "sha256": "1e9bc9fd870f7307742292a029e03ba00c816cac9f0e46784b8671753c8f1242"
+      "sha256": "110b8e7e71bb8d97fa6ac701110a7800043b98f72704ca0ece8e173957dca137"
     },
     {
       "targetIndex": 3,
@@ -37,7 +37,7 @@
       "image": "/assets/targets/temporary/04-jajanan-ubah-persen.png",
       "width": 1000,
       "height": 1400,
-      "sha256": "5d867f20472712748846d33dd736a0004daa68d460dcabf7675f883c51a4899f"
+      "sha256": "7c09cff983b5bb39516a8e8ce488c4a86dec470a1e8f284254ab3d74e8e4115c"
     },
     {
       "targetIndex": 4,
@@ -53,7 +53,7 @@
       "image": "/assets/targets/temporary/06-kue-operasi-hitung.png",
       "width": 1000,
       "height": 1400,
-      "sha256": "0957c60f0e2fe7cb217c1b97d3ebdaf6c05c34c02d9e1b1268706f968d62c5ce"
+      "sha256": "f0c42326aedcd3921786458040f8ae1877f0e1da5d0ec2b64755e334cc75f97d"
     }
   ]
 }

@@ -350,7 +350,7 @@ function drawPizzaCard(g) {
     g.restore()
   }
 
-  fractionBadge(g, 845, 1095, 92, '3', '8', { fill: '#fef08a', ring: accent })
+  fractionBadge(g, 845, 1095, 92, '1', '8', { fill: '#fef08a', ring: accent })
   tag(g, '1 dari 8 potong', 760, 300, { fill: '#ffffff', size: 40, angle: 0.08 })
   chrome(g, {
     seed: 111,
@@ -526,11 +526,11 @@ function drawMilkCard(g) {
   g.strokeStyle = '#111827'
   g.stroke()
 
-  // Botol 1 liter (penuh) + botol ½ liter (setengah)
-  bottle(g, 290, 520, 230, 520, 1, rand)
-  bottle(g, 600, 640, 200, 400, 0.5, rand)
-  tag(g, '1 liter', 290, 425, { fill: '#fde68a', size: 38, angle: -0.05 })
-  tag(g, '½ liter', 600, 545, { fill: '#fde68a', size: 38, angle: 0.05 })
+  // Dua botol 1 liter berukuran SAMA: satu terisi penuh, satu terisi setengah → 1½ liter
+  bottle(g, 240, 520, 230, 520, 1, rand)
+  bottle(g, 530, 520, 230, 520, 0.5, rand)
+  tag(g, 'penuh', 240, 425, { fill: '#fde68a', size: 38, angle: -0.05 })
+  tag(g, 'setengah', 530, 425, { fill: '#fde68a', size: 38, angle: 0.05 })
 
   // Gelas kecil
   g.save()
@@ -714,77 +714,51 @@ function drawFruitCard(g) {
   g.strokeStyle = '#94a3b8'
   g.stroke()
 
-  // Pisang (bulan sabit) dengan ujung cokelat
-  g.save()
-  g.translate(cx - 90, cy + 175)
-  g.rotate(-0.12)
-  g.beginPath()
-  g.moveTo(-165, -10)
-  g.quadraticCurveTo(0, 150, 165, -10)
-  g.quadraticCurveTo(0, 60, -165, -10)
-  g.closePath()
-  g.fillStyle = '#facc15'
-  g.fill()
-  g.lineWidth = 6
-  g.strokeStyle = '#854d0e'
-  g.stroke()
-  g.beginPath()
-  g.moveTo(-120, 18)
-  g.quadraticCurveTo(0, 105, 120, 18)
-  g.lineWidth = 3
-  g.strokeStyle = '#ca8a04'
-  g.stroke()
-  g.fillStyle = '#422006'
-  for (const x of [-165, 165]) {
+  // Piring dibagi 4 bagian SAMA BESAR (garis silang) dan buah ditata rapi per bagian:
+  //   separuh kiri (2 bagian) = jeruk  → ½ = 0,5
+  //   kanan atas  (1 bagian)  = kiwi   → ¼ = 0,25
+  //   kanan bawah (1 bagian)  = stroberi → ¼ = 0,25
+  const PR = 322
+  const sector = (a0, a1, fill) => {
     g.beginPath()
-    g.arc(x, -10, 9, 0, TAU)
+    g.moveTo(cx, cy)
+    g.arc(cx, cy, PR, a0, a1)
+    g.closePath()
+    g.fillStyle = fill
     g.fill()
   }
-  g.restore()
+  sector(Math.PI / 2, (3 * Math.PI) / 2, '#ffedd5')
+  sector(-Math.PI / 2, 0, '#ecfccb')
+  sector(0, Math.PI / 2, '#ffe4e6')
 
-  // Blueberry di tengah piring
-  for (let i = 0; i < 9; i++) {
-    const a = rand() * TAU
-    const r = rand() * 55
-    const x = cx + 30 + Math.cos(a) * r
-    const y = cy + 45 + Math.sin(a) * r
-    g.beginPath()
-    g.arc(x, y, 17, 0, TAU)
-    g.fillStyle = '#1e40af'
-    g.fill()
-    g.lineWidth = 3
-    g.strokeStyle = '#172554'
-    g.stroke()
-    star(g, x, y - 4, 6, 5, 0.4, rand())
-    g.fillStyle = '#93c5fd'
-    g.fill()
+  /** Tiga posisi rapi di dalam satu bagian (sudut tengah `m`): satu dekat pusat, dua di tepi. */
+  const spots = (m) => [
+    [cx + Math.cos(m) * 110, cy + Math.sin(m) * 110],
+    [cx + Math.cos(m - 0.42) * 235, cy + Math.sin(m - 0.42) * 235],
+    [cx + Math.cos(m + 0.42) * 235, cy + Math.sin(m + 0.42) * 235],
+  ]
+  for (const m of [(-3 * Math.PI) / 4, (3 * Math.PI) / 4]) {
+    for (const [x, y] of spots(m)) orangeHalf(g, x, y, 60, 0.3)
   }
+  for (const [x, y] of spots(-Math.PI / 4)) kiwi(g, rand, x, y, 58)
+  for (const [x, y] of spots(Math.PI / 4)) strawberry(g, rand, x, y + 6, 50, 0)
 
-  // Buah-buahan
-  orangeHalf(g, cx - 160, cy - 140, 105, 0.3)
-  orangeHalf(g, cx + 30, cy - 205, 82, 1.1)
-  kiwi(g, rand, cx + 190, cy - 60, 88)
-  kiwi(g, rand, cx + 140, cy + 130, 62)
-  for (const [x, y, s, r] of [[cx - 230, cy + 60, 52, -0.4], [cx - 120, cy + 10, 46, 0.3], [cx - 40, cy - 30, 40, -0.1]]) {
-    strawberry(g, rand, x, y, s, r)
-  }
-  // Anggur
-  for (let i = 0; i < 16; i++) {
-    const row = Math.floor(Math.sqrt(i * 2))
-    const x = cx + 230 - row * 8 + (i % 4) * 34 - 50 + rand() * 6
-    const y = cy + 90 + row * 30 + rand() * 6
-    g.beginPath()
-    g.arc(x - 60, y - 290, 22, 0, TAU)
-    g.fillStyle = i % 3 === 0 ? '#6d28d9' : '#7c3aed'
-    g.fill()
-    g.lineWidth = 3
-    g.strokeStyle = '#3b0764'
-    g.stroke()
-    g.beginPath()
-    g.arc(x - 66, y - 297, 6, 0, TAU)
-    g.fillStyle = '#ddd6fe'
-    g.fill()
-  }
+  // Garis pembagi 4 bagian
+  g.lineCap = 'round'
+  g.lineWidth = 12
+  g.strokeStyle = '#334155'
+  g.beginPath()
+  g.moveTo(cx, cy - PR)
+  g.lineTo(cx, cy + PR)
+  g.moveTo(cx - PR, cy)
+  g.lineTo(cx + PR, cy)
+  g.stroke()
+  g.lineCap = 'butt'
+
+  // Label bagian
+  tag(g, '½', cx - 175, cy, { fill: '#fed7aa', size: 44 })
+  tag(g, '¼', cx + 175, cy - 175, { fill: '#d9f99d', size: 38 })
+  tag(g, '¼', cx + 175, cy + 175, { fill: '#fecdd3', size: 38 })
 
   tag(g, '½ = 0,5', 230, 1185, { fill: '#fef08a', size: 46, angle: -0.06 })
   tag(g, '¼ = 0,25', 760, 1185, { fill: '#bbf7d0', size: 46, angle: 0.05 })
@@ -946,18 +920,31 @@ function drawSnackCard(g) {
   g.strokeStyle = '#7c4a1e'
   g.stroke()
 
-  // Daun pandan alas jajanan
-  g.save()
+  // Daun pandan alas jajanan, dibagi rapi:
+  //   separuh kiri = klepon (½ = 50%), kanan atas = onde-onde (¼ = 25%), kanan bawah = kue lapis (¼ = 25%)
   g.beginPath()
   g.arc(cx, cy, 300, 0, TAU)
   g.fillStyle = '#166534'
   g.fill()
-  g.restore()
 
-  kueLapis(g, 500, 560, 330, 170, -0.1)
-  for (const [x, y] of [[300, 790], [380, 860], [450, 780], [340, 710], [250, 870], [430, 930]]) klepon(g, rand, x, y, 52)
-  for (const [x, y] of [[620, 800], [700, 870], [570, 900], [680, 760], [640, 960]]) ondeOnde(g, rand, x, y, 50)
-  tag(g, 'kue lapis', 500, 440, { fill: '#fbcfe8', size: 34, angle: 0.04 })
+  // Klepon disusun dalam baris & kolom lurus (5 + 5 + 3)
+  for (const [dx, rows] of [[-75, [-180, -90, 0, 90, 180]], [-165, [-180, -90, 0, 90, 180]], [-252, [-90, 0, 90]]]) {
+    for (const dy of rows) klepon(g, rand, cx + dx, cy + dy, 40)
+  }
+  for (const [dx, dy] of [[80, -80], [180, -80], [80, -180], [180, -180]]) ondeOnde(g, rand, cx + dx, cy + dy, 44)
+  for (const [dx, dy] of [[85, 75], [190, 75], [85, 175], [190, 175]]) kueLapis(g, cx + dx, cy + dy, 84, 70, 0)
+
+  // Garis pembagi: belah dua (vertikal), separuh kanan dibelah dua lagi (horizontal)
+  g.lineCap = 'round'
+  g.lineWidth = 12
+  g.strokeStyle = '#fef3c7'
+  g.beginPath()
+  g.moveTo(cx, cy - 300)
+  g.lineTo(cx, cy + 300)
+  g.moveTo(cx, cy)
+  g.lineTo(cx + 300, cy)
+  g.stroke()
+  g.lineCap = 'butt'
 
   percentBadge(g, 838, 345, 98, 50, '#f59e0b', '50%')
   percentBadge(g, 165, 1115, 92, 25, '#10b981', '25%')
@@ -1185,7 +1172,7 @@ function drawCakeCard(g) {
 
   // Enam kotak kue (3 × 2), masing-masing 4 mochi → 24 kue
   const cols = [105, 390, 675]
-  const rowsY = [300, 810]
+  const rowsY = [320, 740]
   let n = 0
   for (const by of rowsY) {
     for (const bx of cols) {
@@ -1212,18 +1199,22 @@ function drawCakeCard(g) {
     }
   }
 
-  // Lambang operasi hitung di antara dua baris kotak
+  // Lambang operasi hitung hanya sebagai HIASAN kecil di tepi kartu (bukan di tengah),
+  // agar tidak dikira instruksi operasi.
   const ops = [['+', '#f43f5e'], ['−', '#3b82f6'], ['×', '#16a34a'], ['÷', '#d97706']]
-  ops.forEach(([sym, color], i) => {
-    const x = 190 + i * 207
-    g.beginPath()
-    g.arc(x, 725, 52, 0, TAU)
-    g.fillStyle = color
-    g.fill()
-    g.lineWidth = 7
-    g.strokeStyle = '#ffffff'
-    g.stroke()
-    text(g, sym, x, 728, { size: 70, color: '#ffffff', stroke: '#1e1b4b', strokeWidth: 8 })
+  const deco = [
+    [130, 285], [360, 280], [640, 280], [870, 285],
+    [52, 420], [52, 600], [52, 790], [52, 980],
+    [948, 420], [948, 600], [948, 790], [948, 980],
+    [130, 1150], [870, 1150],
+  ]
+  deco.forEach(([x, y], i) => {
+    const [sym, color] = ops[i % ops.length]
+    g.save()
+    g.translate(x, y)
+    g.rotate(rand() * 0.6 - 0.3)
+    text(g, sym, 0, 0, { size: 60, color, stroke: '#ffffff', strokeWidth: 10 })
+    g.restore()
   })
   tag(g, '24 ÷ 6 = 4', 500, 1190, { fill: '#fde68a', size: 44, angle: -0.03 })
 
