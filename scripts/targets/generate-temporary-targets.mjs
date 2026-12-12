@@ -8,8 +8,11 @@ import { dirname } from 'node:path'
 import { createCanvas, loadImage } from 'canvas'
 import { loadManifest, publicFile, rel, rng } from './lib.mjs'
 
+// Rasio kartu cetak 5,5 × 8,5 cm (seukuran KTP). Semua ilustrasi digambar pada ruang desain
+// 1000 × 1400 lalu digeser DY ke bawah agar berada di tengah; pita identitas & catatan mengikuti H.
 const W = 1000
-const H = 1400
+const H = Math.round((W * 8.5) / 5.5)
+const DY = (H - 1400) / 2
 const TAU = Math.PI * 2
 const FONT = '"Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif'
 
@@ -180,7 +183,7 @@ function chrome(g, { seed, number, kind, title, titleY, accent, tints, header, l
   text(g, `KARTU ${number} · ${kind}`, tx, hy + 92, { size: 26, ...ink, strokeWidth: 6 })
 
   // Judul materi
-  text(g, title, W / 2, titleY, { size: 64, color: '#1e1b4b', stroke: '#ffffff', strokeWidth: 14 })
+  text(g, title, W / 2, titleY + DY, { size: 64, color: '#1e1b4b', stroke: '#ffffff', strokeWidth: 14 })
 
   // Catatan kartu sementara
   const nw = note === 'center' ? W - 60 : 640
@@ -215,6 +218,8 @@ function drawPizzaCard(g) {
   const rand = rng(101)
   const accent = '#b91c1c'
   background(g, '#fff7ed')
+  g.save()
+  g.translate(0, DY) // ilustrasi di tengah kartu (lihat DY)
 
   // Latar konfeti tak berulang (segitiga, lingkaran, bintang aneka warna)
   const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#0f172a']
@@ -352,6 +357,7 @@ function drawPizzaCard(g) {
 
   fractionBadge(g, 845, 1095, 92, '1', '8', { fill: '#fef08a', ring: accent })
   tag(g, '1 dari 8 potong', 760, 300, { fill: '#ffffff', size: 40, angle: 0.08 })
+  g.restore()
   chrome(g, {
     seed: 111,
     number: '01',
@@ -437,6 +443,8 @@ function drawMilkCard(g) {
   const rand = rng(202)
   const accent = '#3b82f6'
   background(g, '#ffffff')
+  g.save()
+  g.translate(0, DY) // ilustrasi di tengah kartu (lihat DY)
 
   // Langit + matahari
   const sky = g.createLinearGradient(0, 250, 0, 900)
@@ -557,6 +565,7 @@ function drawMilkCard(g) {
   g.stroke()
 
   fractionBadge(g, 820, 590, 105, '1', '2', { fill: '#ffffff', ring: accent, whole: '1' })
+  g.restore()
   chrome(g, {
     seed: 222,
     number: '02',
@@ -657,11 +666,13 @@ function drawFruitCard(g) {
   const rand = rng(303)
   const accent = '#047857'
   background(g, '#fefce8')
+  g.save()
+  g.translate(0, DY) // ilustrasi di tengah kartu (lihat DY)
 
   // Taplak meja dengan daun & titik acak
   for (let i = 0; i < 140; i++) {
     const x = 40 + rand() * (W - 80)
-    const y = 260 + rand() * 1010
+    const y = 165 - DY + rand() * (H - 330) // seluruh tinggi kartu (antara pita atas & catatan bawah)
     g.save()
     g.translate(x, y)
     g.rotate(rand() * TAU)
@@ -762,6 +773,7 @@ function drawFruitCard(g) {
 
   tag(g, '½ = 0,5', 230, 1185, { fill: '#fef08a', size: 46, angle: -0.06 })
   tag(g, '¼ = 0,25', 760, 1185, { fill: '#bbf7d0', size: 46, angle: 0.05 })
+  g.restore()
   chrome(g, {
     seed: 333,
     number: '03',
@@ -882,6 +894,9 @@ function drawSnackCard(g) {
     g.fill()
   }
 
+  g.save()
+  g.translate(0, DY) // ilustrasi di tengah kartu (lihat DY)
+
   // Tampah anyaman bambu
   const cx = 500
   const cy = 735
@@ -951,6 +966,7 @@ function drawSnackCard(g) {
   tag(g, '½ = 50%', 838, 480, { fill: '#fef08a', size: 34, angle: -0.05 })
   tag(g, '¼ = 25%', 300, 1170, { fill: '#a7f3d0', size: 34, angle: 0.05 })
 
+  g.restore()
   chrome(g, {
     seed: 444,
     number: '04',
@@ -1056,6 +1072,9 @@ function drawSortPizzaCard(g) {
     g.fill()
   }
 
+  g.save()
+  g.translate(0, DY) // ilustrasi di tengah kartu (lihat DY)
+
   // Tiga baris: pizza utuh (1) + pizza terbagi 4 dengan 1, 2, atau 3 potong → 1¼ < 1½ < 1¾
   const rows = [
     { y: 440, shown: 1, whole: '1', top: '1', bottom: '4' },
@@ -1096,6 +1115,7 @@ function drawSortPizzaCard(g) {
   })
   tag(g, 'kecil → besar', 270, 280, { fill: '#fef08a', size: 36, angle: -0.04 })
 
+  g.restore()
   chrome(g, {
     seed: 555,
     number: '05',
@@ -1159,6 +1179,8 @@ function drawCakeCard(g) {
   bg.addColorStop(1, '#ecfeff')
   g.fillStyle = bg
   g.fillRect(0, 0, W, H)
+  g.save()
+  g.translate(0, DY) // ilustrasi di tengah kartu (lihat DY)
   const sprinkle = ['#f43f5e', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#14b8a6']
   for (let i = 0; i < 520; i++) {
     g.save()
@@ -1218,6 +1240,7 @@ function drawCakeCard(g) {
   })
   tag(g, '24 ÷ 6 = 4', 500, 1190, { fill: '#fde68a', size: 44, angle: -0.03 })
 
+  g.restore()
   chrome(g, {
     seed: 666,
     number: '06',
@@ -1244,16 +1267,17 @@ const DRAWERS = {
   'kue-operasi-hitung': drawCakeCard,
 }
 
-/** Lembar A4 PDF: kartu ukuran fisik 9 × 12,6 cm (4 per halaman), garis potong putus-putus. */
+/** Lembar A4 PDF: kartu ukuran fisik 5,5 × 8,5 cm (seukuran KTP, 3 × 3 per halaman), garis potong putus-putus. */
 async function writePrintSheet(files, outFile) {
   const PT_PER_CM = 72 / 2.54
   const A4 = [21 * PT_PER_CM, 29.7 * PT_PER_CM]
-  const cw = 9 * PT_PER_CM
-  const ch = 12.6 * PT_PER_CM
-  const gap = 0.8 * PT_PER_CM
-  const x0 = (A4[0] - 2 * cw - gap) / 2
+  const cols = 3
+  const cw = 5.5 * PT_PER_CM
+  const ch = 8.5 * PT_PER_CM
+  const gap = 0.6 * PT_PER_CM
+  const x0 = (A4[0] - cols * cw - (cols - 1) * gap) / 2
   const y0 = 1.4 * PT_PER_CM
-  const perPage = 4
+  const perPage = 9
   const pdf = createCanvas(A4[0], A4[1], 'pdf')
   const g = pdf.getContext('2d')
   const pages = Math.ceil(files.length / perPage)
@@ -1263,10 +1287,10 @@ async function writePrintSheet(files, outFile) {
     g.fillRect(0, 0, A4[0], A4[1])
     const slice = files.slice(page * perPage, (page + 1) * perPage)
     for (let i = 0; i < slice.length; i++) {
-      const x = x0 + (i % 2) * (cw + gap)
-      const y = y0 + Math.floor(i / 2) * (ch + gap)
+      const x = x0 + (i % cols) * (cw + gap)
+      const y = y0 + Math.floor(i / cols) * (ch + gap)
       // Skala lewat transformasi (bukan drawImage dengan ukuran tujuan) agar PNG disisipkan pada resolusi
-      // penuh (±280 dpi), bukan di-resample ke 72 dpi.
+      // penuh (±460 dpi), bukan di-resample ke 72 dpi.
       const image = await loadImage(slice[i])
       g.save()
       g.translate(x, y)
@@ -1280,8 +1304,8 @@ async function writePrintSheet(files, outFile) {
       g.setLineDash([])
     }
     if (slice.length < perPage) {
-      const x = x0 + (slice.length % 2) * (cw + gap) + 12
-      const y = y0 + Math.floor(slice.length / 2) * (ch + gap) + 24
+      const x = x0 + (slice.length % cols) * (cw + gap) + 12
+      const y = y0 + Math.floor(slice.length / cols) * (ch + gap) + 24
       g.fillStyle = '#1e1b4b'
       g.font = `bold 13px ${FONT}`
       g.textAlign = 'left'
@@ -1290,9 +1314,9 @@ async function writePrintSheet(files, outFile) {
         'Kartu target SEMENTARA',
         'BelajarMatika AR',
         '',
-        '• Cetak di HVS, skala 100%',
-        '  ("Actual size", bukan "Fit").',
-        '• Jangan dilaminasi mengkilap.',
+        '• Ukuran kartu 5,5 × 8,5 cm (seukuran KTP).',
+        '• Cetak di art paper doff/matte, skala 100% ("Actual size", bukan "Fit").',
+        '• Hindari kertas/laminasi glossy: pantulan cahaya mengganggu pemindaian AR.',
         '• Gunting di garis putus-putus.',
         '• Bukan desain kartu final.',
       ]

@@ -42,7 +42,7 @@ public/assets/targets/
 │   ├── 04-jajanan-ubah-persen.png
 │   ├── 05-pizza-urut-campuran.png
 │   ├── 06-kue-operasi-hitung.png
-│   └── kartu-sementara-a4.pdf          ← lembar cetak A4, 2 halaman (6 kartu ukuran 9 × 12,6 cm)
+│   └── kartu-sementara-a4.pdf          ← lembar cetak A4, 1 halaman (6 kartu ukuran 5,5 × 8,5 cm)
 ├── temporary-targets.mind              ← hasil kompilasi (6 target)
 ├── temporary-targets.mind.json         ← catatan kompilasi: urutan, sha256 gambar & .mind, versi mind-ar
 └── wildan/                             ← tempat aset final dari Wildan

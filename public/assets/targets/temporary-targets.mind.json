@@ -3,57 +3,57 @@
   "set": "temporary",
   "mindUrl": "/assets/targets/temporary-targets.mind",
   "mindArVersion": "1.2.5",
-  "compiledAt": "2026-12-11T02:49:37.068Z",
-  "mindBytes": 4699395,
-  "mindSha256": "0b11e270e011e14a790315b8561d359b768c604f462502c78b824730c8d44e98",
+  "compiledAt": "2026-12-12T07:43:26.280Z",
+  "mindBytes": 4671915,
+  "mindSha256": "7233065b4fc9c7712287d0b3f9de0edd58a6106370ba6f5da534abf092ff6cea",
   "targets": [
     {
       "targetIndex": 0,
       "cardId": "pizza-pecahan-biasa",
       "image": "/assets/targets/temporary/01-pizza-pecahan-biasa.png",
       "width": 1000,
-      "height": 1400,
-      "sha256": "447ade7f66428e6312f4e0d2d6714a3f08293c5693930a3d32d291229a17a3d4"
+      "height": 1545,
+      "sha256": "df92722b32b31429b107c5a4867ee77f33c78fef9096a0a53e34b6b36ec56dbb"
     },
     {
       "targetIndex": 1,
       "cardId": "susu-pecahan-campuran",
       "image": "/assets/targets/temporary/02-susu-pecahan-campuran.png",
       "width": 1000,
-      "height": 1400,
-      "sha256": "fdf7d27a1f4541f0b609ef9a215a78d840855097e076e2633fbf5c2b36f4a134"
+      "height": 1545,
+      "sha256": "1ad1ba716b3fe53f0ecf796c48efa74fb5fdb535d267614c4915fc5f33d209e4"
     },
     {
       "targetIndex": 2,
       "cardId": "piring-buah-desimal",
       "image": "/assets/targets/temporary/03-piring-buah-desimal.png",
       "width": 1000,
-      "height": 1400,
-      "sha256": "110b8e7e71bb8d97fa6ac701110a7800043b98f72704ca0ece8e173957dca137"
+      "height": 1545,
+      "sha256": "94b5c82a0a8e68d02253081abac34f44a60474c6b348ac0ca0a63f6a11d27520"
     },
     {
       "targetIndex": 3,
       "cardId": "jajanan-ubah-persen",
       "image": "/assets/targets/temporary/04-jajanan-ubah-persen.png",
       "width": 1000,
-      "height": 1400,
-      "sha256": "7c09cff983b5bb39516a8e8ce488c4a86dec470a1e8f284254ab3d74e8e4115c"
+      "height": 1545,
+      "sha256": "2b091377745553bd80407e0d671b27eb62e451ef0f1c42fe01d7acde716ec67b"
     },
     {
       "targetIndex": 4,
       "cardId": "pizza-urut-campuran",
       "image": "/assets/targets/temporary/05-pizza-urut-campuran.png",
       "width": 1000,
-      "height": 1400,
-      "sha256": "e82ae4ac28dcfaa68fab028e18ac8cda1bfdf48c567986fd5b1c750771e20f9b"
+      "height": 1545,
+      "sha256": "a9440a6e9b5b60e91959403d56c4e25792d9e08942a6314de9c2952071138e86"
     },
     {
       "targetIndex": 5,
       "cardId": "kue-operasi-hitung",
       "image": "/assets/targets/temporary/06-kue-operasi-hitung.png",
       "width": 1000,
-      "height": 1400,
-      "sha256": "f0c42326aedcd3921786458040f8ae1877f0e1da5d0ec2b64755e334cc75f97d"
+      "height": 1545,
+      "sha256": "14906589b19eebbdc0c6d2a407822df016ed691052e60ffc6599162243ad829b"
     }
   ]
 }
