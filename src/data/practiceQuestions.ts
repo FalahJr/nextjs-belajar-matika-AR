@@ -1,8 +1,10 @@
 import type { PracticeLevel, PracticeQuestion } from '../types/quiz'
 
 /**
- * Latihan Soal di web (tanpa AR). Sumber: docs/Latihan soal di WEB.docx.
- * Level 1 (LOTS) soal isian, Level 2 (MOTS) dan Level 3 (HOTS) pilihan ganda A–D.
+ * Latihan Soal di web (tanpa AR). Semua level pilihan ganda A–D.
+ * Sumber: Level 1 (LOTS, 10 soal) dan Level 2 (MOTS, 15 soal) dari docs/revisi-arekmatika/*Latihan*REVISI*.docx;
+ * Level 3 (HOTS) dari docs/Latihan soal di WEB.docx.
+ * Pembahasan Level 1 berisi Diketahui / Ditanya / Jawab / alasan pilihan lain salah, dipisah baris (\n).
  */
 
 export const PRACTICE_LEVEL_INFO: Record<PracticeLevel, { number: number; label: string }> = {
@@ -12,131 +14,165 @@ export const PRACTICE_LEVEL_INFO: Record<PracticeLevel, { number: number; label:
 }
 
 export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
-  // ───────────── Level 1: LOTS (isian) ─────────────
+  // ───────────── Level 1: LOTS (pilihan ganda) ─────────────
   {
     id: 'latihan-1-1',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
     question:
-      'Rafa dan teman-temannya memesan sebuah pizza yang dipotong menjadi 8 bagian sama besar. Rafa makan 1 potong pizza. Tulislah bagian pizza yang dimakan Rafa dalam bentuk pecahan biasa!',
-    hint: 'Contoh penulisan pecahan: 3/4',
-    answer: '1/8',
-    accept: { numbers: [{ value: '1/8', form: 'fraction' }] },
-    explanation:
-      'Pizza dibagi 8 bagian sama besar, jadi penyebutnya 8. Rafa makan 1 bagian, jadi pembilangnya 1. Jadi, bagian pizza yang dimakan Rafa adalah 1/8.',
+      'Rafa dan teman-temannya memesan sebuah pizza yang dipotong menjadi 8 bagian sama besar. Rafa memakan 1 potong pizza tersebut. Bagian pizza yang dimakan Rafa jika ditulis dalam pecahan biasa adalah ....',
+    options: { A: '8/1', B: '1/8', C: '1/7', D: '7/8' },
+    correctAnswer: 'B',
+    explanation: [
+      'Diketahui: Pizza dipotong menjadi 8 bagian sama besar; Rafa memakan 1 potong.',
+      'Ditanya: Bagian pizza yang dimakan Rafa dalam pecahan biasa.',
+      'Jawab: Penyebut menunjukkan banyak bagian seluruhnya, yaitu 8. Pembilang menunjukkan bagian yang diambil, yaitu 1. Jadi pecahannya 1/8, dibaca “satu per delapan”.',
+      'Kenapa pilihan lain salah: A: pembilang dan penyebut tertukar. C: penyebut diisi banyak potongan yang bukan milik Rafa (7). D: yang ditulis justru bagian sisa pizza.',
+    ].join('\n'),
   },
   {
     id: 'latihan-1-2',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
     question:
-      'Ibu Guru punya 2 batang cokelat yang sama besar. Cokelat pertama dibagi menjadi 6 bagian sama besar. Cokelat kedua dibagi menjadi 3 bagian sama besar. Putu mendapat 2 potong cokelat pertama. Karel mendapat 1 potong cokelat kedua. Putu berkata, “Bagianku lebih banyak karena aku mendapat 2 potong.” Benarkah pendapat Putu? Jelaskan dengan pecahan biasa!',
-    hint: 'Tulis jawabanmu dalam satu kalimat singkat, misalnya: “Pendapat Putu …”',
-    answer: 'Pendapat Putu salah. Bagian Putu dan Karel sama banyak.',
-    accept: {
-      keywords: [['salah'], ['tidak', 'benar'], ['sama', 'banyak']],
-      reject: ['tidak sama', 'tidak salah', 'bukan salah'],
+      'Ibu Guru memiliki 2 batang cokelat yang sama besar. Cokelat pertama dibagi menjadi 6 bagian sama besar, sedangkan cokelat kedua dibagi menjadi 3 bagian sama besar. Putu mendapat 2 potong cokelat pertama, dan Karel mendapat 1 potong cokelat kedua. Pernyataan yang benar tentang bagian cokelat Putu dan Karel adalah ....',
+    options: {
+      A: 'Bagian Putu lebih banyak karena ia mendapat 2 potong, sedangkan Karel hanya 1 potong.',
+      B: 'Bagian Karel lebih banyak karena 1/3 lebih besar daripada 2/6.',
+      C: 'Bagian Putu dan Karel sama banyak karena 2/6 senilai dengan 1/3.',
+      D: 'Bagian Putu dan Karel tidak dapat dibandingkan karena penyebutnya berbeda.',
     },
-    explanation:
-      'Bagian Putu adalah 2/6. Bagian Karel adalah 1/3. Bagi pembilang dan penyebut 2/6 dengan 2, hasilnya 1/3. Jadi, 2/6 = 1/3. Bagian cokelat Putu dan Karel sama banyak.',
+    correctAnswer: 'C',
+    explanation: [
+      'Diketahui: Cokelat pertama dibagi 6 bagian, Putu mendapat 2 potong. Cokelat kedua dibagi 3 bagian, Karel mendapat 1 potong.',
+      'Ditanya: Hubungan bagian cokelat Putu dan Karel.',
+      'Jawab: Bagian Putu = 2/6 dan bagian Karel = 1/3. Pecahan 2/6 disederhanakan dengan membagi pembilang dan penyebut dengan 2: 2/6 = (2 : 2)/(6 : 2) = 1/3. Jadi bagian Putu dan Karel senilai (sama banyak). Putu memang mendapat lebih banyak potong, tetapi potongannya lebih kecil (1/6) daripada potongan Karel (1/3).',
+      'Kenapa pilihan lain salah: A: hanya membandingkan banyak potong dan mengabaikan ukuran potongan. B: salah menilai besar pecahan. D: mengira pecahan berpenyebut beda tidak bisa dibandingkan.',
+    ].join('\n'),
   },
   {
     id: 'latihan-1-3',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
     question:
-      'Ibu membuat satu loyang kue. Sebanyak 2/8 bagian diberikan kepada tetangga. Sebanyak 3/8 bagian diberikan kepada saudara. Berapa bagian kue yang sudah diberikan Ibu?',
-    answer: '5/8 bagian',
-    accept: { numbers: [{ value: '5/8' }] },
-    explanation:
-      'Penyebutnya sama (8), jadi jumlahkan pembilangnya saja. 2/8 + 3/8 = 5/8. Penyebut tetap 8.',
+      'Ibu membuat satu loyang kue. Sebanyak 2/8 bagian kue diberikan kepada tetangga dan 3/8 bagian diberikan kepada saudara. Bagian kue yang sudah diberikan Ibu seluruhnya adalah ....',
+    options: { A: '5/8', B: '5/16', C: '1/8', D: '6/8' },
+    correctAnswer: 'A',
+    explanation: [
+      'Diketahui: Kue untuk tetangga 2/8 bagian dan untuk saudara 3/8 bagian.',
+      'Ditanya: Jumlah bagian kue yang sudah diberikan.',
+      'Jawab: Kue yang diberikan digabung, sehingga dijumlahkan. Penyebutnya sudah sama, maka cukup menjumlahkan pembilang dan penyebut tetap: 2/8 + 3/8 = 5/8.',
+      'Kenapa pilihan lain salah: B: pembilang dan penyebut sama-sama dijumlahkan. C: pecahan dikurangkan, bukan dijumlahkan. D: pembilang dikalikan (2 × 3 = 6).',
+    ].join('\n'),
   },
   {
     id: 'latihan-1-4',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
     question:
-      'Raka membeli donat untuk dibagikan di kelas. Donat yang dibawa ada 5 donat utuh dan tiga per empat bagian donat. Tulislah banyak donat yang dibawa Raka dalam bentuk pecahan campuran!',
-    hint: 'Contoh penulisan pecahan campuran: 2 1/3',
-    answer: '5 3/4',
-    accept: { numbers: [{ value: '5 3/4', form: 'mixed' }] },
-    explanation:
-      'Donat utuh ada 5, ini adalah bilangan bulatnya. Sisanya tiga per empat, ditulis 3/4. Gabungkan: 5 3/4.',
+      'Raka membeli donat untuk dibagikan di kelas. Donat yang dibawa ada 5 donat utuh dan tiga per empat bagian donat. Banyak donat yang dibawa Raka jika ditulis dalam pecahan campuran adalah ....',
+    options: { A: '5 1/4', B: '15/4', C: '3/4', D: '5 3/4' },
+    correctAnswer: 'D',
+    explanation: [
+      'Diketahui: 5 donat utuh dan 3/4 bagian donat.',
+      'Ditanya: Banyak donat dalam bentuk pecahan campuran.',
+      'Jawab: Pecahan campuran terdiri atas bilangan bulat dan pecahan biasa yang ditulis berdampingan. Bilangan bulatnya 5 dan pecahannya 3/4 (pembilang 3 lebih kecil dari penyebut 4), sehingga ditulis 5 3/4 dan dibaca “lima tiga per empat”. Angka 5 dan 3/4 tidak dikalikan, tetapi dijumlahkan (5 + 3/4).',
+      'Kenapa pilihan lain salah: A: penyebut dan pembilang tertukar. B: bilangan bulat dikalikan dengan pecahan (5 × 3/4 ≠ 5 3/4). C: hanya menulis bagian pecahannya.',
+    ].join('\n'),
   },
   {
     id: 'latihan-1-5',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
     question:
-      'Yohana adalah atlet lompat jauh. Hasil 3 kali lompatannya adalah 2 3/4 m, 3 1/2 m, dan 2 7/8 m. Dina berkata, “Lompatan terjauh Yohana adalah lompatan ketiga karena 7/8 lebih besar daripada 3/4 dan 1/2.” Lompatan mana yang paling jauh?',
-    hint: 'Boleh ditulis panjang lompatannya atau lompatan ke berapa.',
-    answer: '3 1/2 m (lompatan kedua)',
-    accept: {
-      numbers: [{ value: '3 1/2' }],
-      keywords: [['kedua'], ['ke 2']],
+      'Yohana mengikuti lomba lompat jauh di sekolah. Hasil 3 kali lompatannya adalah 2 3/4 m, 3 1/2 m, dan 2 7/8 m. Hasil lompatan Yohana yang paling jauh adalah ....',
+    options: {
+      A: '2 3/4 m',
+      B: '3 1/2 m',
+      C: '2 7/8 m',
+      D: 'Tidak dapat ditentukan karena penyebutnya berbeda',
     },
-    explanation:
-      'Lihat bilangan bulatnya dulu: 2, 3, dan 2. Bilangan bulat 3 paling besar, jadi 3 1/2 m paling jauh. Pendapat Dina kurang tepat karena ia hanya melihat pecahannya, tidak melihat bilangan bulatnya.',
+    correctAnswer: 'B',
+    explanation: [
+      'Diketahui: Lompatan pertama 2 3/4 m, kedua 3 1/2 m, dan ketiga 2 7/8 m.',
+      'Ditanya: Lompatan yang paling jauh.',
+      'Jawab: Ubah setiap pecahan campuran menjadi pecahan biasa berpenyebut sama (8). 2 3/4 = 11/4 = 22/8; 3 1/2 = 7/2 = 28/8; 2 7/8 = 23/8. Karena 28/8 > 23/8 > 22/8, maka 3 1/2 m > 2 7/8 m > 2 3/4 m. Lompatan terjauh adalah 3 1/2 m. Cara cepat: bilangan bulat 3 pada 3 1/2 sudah lebih besar daripada 2 pada dua lompatan lainnya.',
+      'Kenapa pilihan lain salah: C: hanya membandingkan bagian pecahan (7/8 terbesar) dan mengabaikan bilangan bulat. A: hanya memilih hasil pertama. D: mengira pecahan berpenyebut beda tidak dapat dibandingkan.',
+    ].join('\n'),
   },
   {
     id: 'latihan-1-6',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
-    question: 'Ibu punya 2 1/2 kg tepung. Ibu membeli lagi 1 1/4 kg tepung. Berapa kg jumlah tepung Ibu sekarang?',
-    answer: '3 3/4 kg',
-    accept: { numbers: [{ value: '3 3/4' }] },
-    explanation:
-      'Tulis soalnya: 2 1/2 + 1 1/4. Samakan penyebut menjadi 4: 2 1/2 = 2 2/4. Jumlahkan: 2 2/4 + 1 1/4 = 3 3/4.',
+    question: 'Ibu memiliki 2 1/2 kg tepung. Kemudian Ibu membeli lagi 1 1/4 kg tepung. Jumlah tepung Ibu sekarang adalah ... kg.',
+    options: { A: '3 1/3', B: '3 1/2', C: '3 3/4', D: '4 1/4' },
+    correctAnswer: 'C',
+    explanation: [
+      'Diketahui: Tepung Ibu 2 1/2 kg, ditambah 1 1/4 kg.',
+      'Ditanya: Jumlah tepung Ibu sekarang.',
+      'Jawab: Jumlah = 2 1/2 + 1 1/4. Samakan penyebut menjadi 4: 2 1/2 = 2 2/4. Jumlahkan bilangan bulat (2 + 1 = 3) dan pecahannya (2/4 + 1/4 = 3/4). Jadi jumlah tepung = 3 3/4 kg (atau 3,75 kg).',
+      'Kenapa pilihan lain salah: A: pembilang dan penyebut dijumlahkan langsung (1+1)/(2+4) = 2/6 = 1/3. B: pecahan 1/4 lupa ditambahkan. D: kesalahan menyamakan penyebut dan menjumlahkan.',
+    ].join('\n'),
   },
   {
     id: 'latihan-1-7',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
     question:
-      'Ibu membeli sebatang cokelat yang terbagi menjadi 10 bagian sama besar. Adik makan 3 bagian. Di dalam toples ada 100 biskuit, dan 25 biskuit di antaranya diberi selai cokelat. Tulislah dalam bentuk desimal:\na. Bagian cokelat yang dimakan Adik (3/10)\nb. Bagian biskuit yang diberi selai cokelat (25/100)',
-    hint: 'Tulis kedua jawaban, misalnya: a. … b. …',
-    answer: 'a. 0,3  b. 0,25',
-    accept: {
-      numbers: [
-        { value: '0,3', form: 'decimal' },
-        { value: '0,25', form: 'decimal' },
-      ],
-    },
-    explanation:
-      'a. 3/10: penyebutnya 10, jadi ada 1 angka di belakang koma. 3/10 = 0,3. b. 25/100: penyebutnya 100, jadi ada 2 angka di belakang koma. 25/100 = 0,25.',
+      'Ibu membeli sebuah cokelat batang yang terbagi menjadi 10 bagian sama besar. Adik memakan 3 bagian. Bagian cokelat yang dimakan Adik jika ditulis dalam bentuk desimal adalah ....',
+    options: { A: '0,3', B: '0,03', C: '3,0', D: '0,7' },
+    correctAnswer: 'A',
+    explanation: [
+      'Diketahui: Cokelat terbagi 10 bagian sama besar; Adik memakan 3 bagian, yaitu 3/10.',
+      'Ditanya: Bagian cokelat yang dimakan Adik dalam bentuk desimal.',
+      'Jawab: Penyebut 10 artinya ada 1 angka di belakang koma. Jadi 3/10 = 0,3 (dibaca “nol koma tiga”).',
+      'Kenapa pilihan lain salah: B: penyebut 10 dianggap 2 angka di belakang koma. C: pembilang ditulis sebagai bilangan bulat. D: yang ditulis adalah bagian sisa (7/10).',
+    ].join('\n'),
   },
   {
     id: 'latihan-1-8',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
     question:
-      'Ibu membuat kue dan memerlukan 0,5 kg tepung terigu. Ibu juga memerlukan 0,25 kg gula pasir. Berapa kilogram jumlah tepung dan gula yang Ibu perlukan seluruhnya?',
-    answer: '0,75 kg',
-    accept: { numbers: [{ value: '0,75' }] },
-    explanation:
-      'Diketahui: tepung 0,5 kg dan gula 0,25 kg. Jumlah = 0,50 + 0,25 = 0,75 kg. Jadi, tepung dan gula seluruhnya 0,75 kg.',
+      'Di dalam toples ada 100 biskuit. Sebanyak 25 biskuit di antaranya dilapisi selai cokelat. Bagian biskuit yang dilapisi selai cokelat jika ditulis dalam bentuk desimal adalah ....',
+    options: { A: '2,5', B: '0,025', C: '0,75', D: '0,25' },
+    correctAnswer: 'D',
+    explanation: [
+      'Diketahui: Ada 100 biskuit, 25 di antaranya berselai cokelat, yaitu 25/100.',
+      'Ditanya: Bagian biskuit berselai cokelat dalam bentuk desimal.',
+      'Jawab: Penyebut 100 artinya ada 2 angka di belakang koma. Jadi 25/100 = 0,25 (dibaca “nol koma dua lima”).',
+      'Kenapa pilihan lain salah: A: koma salah diletakkan (25/10). B: penyebut dianggap 1.000. C: yang ditulis adalah bagian biskuit tanpa selai (75/100).',
+    ].join('\n'),
   },
   {
     id: 'latihan-1-9',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
     question:
-      'Pak Budi punya 6,5 kg pupuk. Sebanyak 2,25 kg dipakai untuk tanaman bayam dan 1,5 kg dipakai untuk tanaman cabai. Berapa kilogram pupuk Pak Budi yang tersisa?',
-    answer: '2,75 kg',
-    accept: { numbers: [{ value: '2,75' }] },
-    explanation:
-      'Pupuk yang dipakai = 2,25 + 1,5 = 3,75 kg. Pupuk yang tersisa = 6,5 − 3,75 = 2,75 kg. Jadi, pupuk yang tersisa 2,75 kg.',
+      'Pak Budi memberikan pupuk sebanyak 3/4 kg untuk tanaman cabainya. Banyak pupuk tersebut jika ditulis dalam bentuk desimal adalah ... kg.',
+    options: { A: '0,34', B: '0,75', C: '0,25', D: '3,4' },
+    correctAnswer: 'B',
+    explanation: [
+      'Diketahui: Pupuk untuk tanaman cabai 3/4 kg.',
+      'Ditanya: Banyak pupuk dalam bentuk desimal.',
+      'Jawab: Ubah penyebut 4 menjadi 100 dengan mengalikan pembilang dan penyebut dengan 25: 3/4 = (3 × 25)/(4 × 25) = 75/100. Penyebut 100 berarti 2 angka di belakang koma, sehingga 75/100 = 0,75 kg.',
+      'Kenapa pilihan lain salah: A: pembilang 3 dan penyebut 4 hanya dipisahkan koma. C: yang ditulis nilai 1/4. D: angka 3 dan 4 digabung menjadi 3,4.',
+    ].join('\n'),
   },
   {
     id: 'latihan-1-10',
-    kind: 'short',
+    kind: 'choice',
     level: 'LOTS',
     question:
-      'Di sebuah sekolah, ada 100 siswa yang menyukai pelajaran Bahasa Indonesia. Sebanyak 40 siswa di antaranya sedang mengikuti pelajaran olahraga. Tulislah banyak siswa yang mengikuti olahraga dalam bentuk persen!',
-    hint: 'Contoh penulisan persen: 25%',
-    answer: '40%',
-    accept: { numbers: [{ value: '40' }] },
-    explanation: '40 dari 100 siswa sama dengan 40/100. Per seratus ditulis persen, jadi 40/100 = 40%.',
+      'Dari 100 siswa kelas 5 di sebuah sekolah, sebanyak 40 siswa membawa bekal dari rumah. Banyak siswa yang membawa bekal jika ditulis dalam bentuk persen adalah ....',
+    options: { A: '4%', B: '60%', C: '40%', D: '0,4%' },
+    correctAnswer: 'C',
+    explanation: [
+      'Diketahui: Seluruh siswa ada 100; yang membawa bekal 40 siswa.',
+      'Ditanya: Banyak siswa yang membawa bekal dalam bentuk persen.',
+      'Jawab: Bagian siswa yang membawa bekal adalah 40/100. Persen berarti “per seratus”, sehingga pecahan berpenyebut 100 langsung ditulis dengan pembilangnya sebagai angka persen. Jadi 40/100 = 40%.',
+      'Kenapa pilihan lain salah: A dan D: salah menempatkan nilai persen. B: yang ditulis justru siswa yang tidak membawa bekal (60 siswa).',
+    ].join('\n'),
   },
 
   // ───────────── Level 2: MOTS (pilihan ganda) ─────────────
@@ -247,6 +283,81 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Samakan bentuknya menjadi desimal. 3/4 = 0,75 km. Asep 0,65 km, Nisa 0,75 km, Lukas 0,80 km. Urutan dari terdekat: 0,65 < 0,75 < 0,80, yaitu Asep, Nisa, Lukas.',
+  },
+  {
+    id: 'latihan-2-10',
+    kind: 'choice',
+    level: 'MOTS',
+    title: 'Siswa Suka Bayam',
+    question: 'Di kelas Lukas ada 40 siswa. Sebanyak 30 siswa suka makan bayam. Berapa persen siswa yang suka makan bayam?',
+    options: { A: '30%', B: '60%', C: '75%', D: '25%' },
+    correctAnswer: 'C',
+    explanation:
+      'Pecahannya 30/40 = 3/4. Karena 3/4 = 75/100, hasilnya 75%. Siswa yang tidak suka bayam ada 10 orang, yaitu 25%.',
+  },
+  {
+    id: 'latihan-2-11',
+    kind: 'choice',
+    level: 'MOTS',
+    title: 'Diskon Sepatu',
+    question:
+      'Nisa ingin membeli sepatu seharga Rp200.000,00. Toko memberi diskon 25%. Nisa membawa uang Rp140.000,00. Pernyataan yang benar adalah ....',
+    options: {
+      A: 'Uang Nisa cukup',
+      B: 'Uang Nisa kurang Rp50.000,00',
+      C: 'Uang Nisa lebih Rp10.000,00',
+      D: 'Uang Nisa kurang Rp10.000,00',
+    },
+    correctAnswer: 'D',
+    explanation:
+      '25% = 1/4. Potongan harga = 1/4 × 200.000 = Rp50.000,00. Harga yang dibayar = 200.000 − 50.000 = Rp150.000,00. Uang Nisa Rp140.000,00, jadi kurang 150.000 − 140.000 = Rp10.000,00.',
+  },
+  {
+    id: 'latihan-2-12',
+    kind: 'choice',
+    level: 'MOTS',
+    title: 'Tabungan Komang',
+    question:
+      'Komang menabung Rp80.000,00. Ia memakai 25% tabungannya untuk membeli buku. Berapa rupiah uang yang dipakai Komang untuk membeli buku?',
+    options: { A: 'Rp25.000,00', B: 'Rp60.000,00', C: 'Rp20.000,00', D: 'Rp55.000,00' },
+    correctAnswer: 'C',
+    explanation:
+      '25% = 1/4. Uang untuk buku = 1/4 × 80.000 = Rp20.000,00. Hati-hati: Rp60.000,00 adalah sisa tabungan, bukan uang yang dipakai.',
+  },
+  {
+    id: 'latihan-2-13',
+    kind: 'choice',
+    level: 'MOTS',
+    title: 'Rumah Nenek',
+    question:
+      'Asep naik sepeda ke rumah nenek yang jaraknya 3 2/5 km. Jika jarak itu ditulis sebagai pecahan biasa, hasilnya adalah ....',
+    options: { A: '6/5 km', B: '13/5 km', C: '17/5 km', D: '32/5 km' },
+    correctAnswer: 'C',
+    explanation:
+      'Rumusnya (bilangan bulat × penyebut) + pembilang, penyebut tetap. Jadi (3 × 5) + 2 = 17, hasilnya 17/5 km. Hati-hati: 6/5 km didapat jika angka-angkanya hanya dijumlahkan tanpa dikalikan.',
+  },
+  {
+    id: 'latihan-2-14',
+    kind: 'choice',
+    level: 'MOTS',
+    title: 'Mengerjakan PR',
+    question:
+      'Komang sudah mengerjakan 3/5 bagian PR Matematika. Jika ditulis dalam bentuk desimal dan persen, bagian PR yang sudah dikerjakan Komang adalah ....',
+    options: { A: '0,35 dan 35%', B: '0,5 dan 50%', C: '0,6 dan 6%', D: '0,6 dan 60%' },
+    correctAnswer: 'D',
+    explanation:
+      'Kalikan pembilang dan penyebut dengan 2 supaya penyebutnya 10: 3/5 = 6/10 = 0,6. Supaya penyebutnya 100: 3/5 = 60/100 = 60%.',
+  },
+  {
+    id: 'latihan-2-15',
+    kind: 'choice',
+    level: 'MOTS',
+    title: 'Jeruk Ibu',
+    question: 'Ibu membeli jeruk seberat 9/4 kg. Jika ditulis dalam bentuk pecahan campuran, berat jeruk Ibu adalah ....',
+    options: { A: '4 1/2 kg', B: '1 1/4 kg', C: '9 1/4 kg', D: '2 1/4 kg' },
+    correctAnswer: 'D',
+    explanation:
+      'Bagi pembilang dengan penyebut: 9 : 4 = 2 sisa 1. Hasil bagi (2) menjadi bilangan bulat, sisa (1) menjadi pembilang, dan penyebut tetap 4. Jadi 9/4 = 2 1/4 kg.',
   },
 
   // ───────────── Level 3: HOTS (pilihan ganda) ─────────────

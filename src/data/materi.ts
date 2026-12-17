@@ -15,8 +15,9 @@ export type Materi = {
 }
 
 /**
- * Enam materi bacaan, satu per kartu AR. Sumber: PDF dari client (docs/Materi N_*.pdf),
- * disalin ke public/assets/materi/ dengan nama tanpa spasi.
+ * Enam materi bacaan, satu per kartu AR. Sumber: PDF dari client (docs/Materi N_*.pdf; materi 2–6 versi revisi
+ * dari docs/revisi-arekmatika/*.docx, diekspor ke PDF lewat Microsoft Word), disalin ke public/assets/materi/
+ * dengan nama tanpa spasi.
  */
 export const MATERI: Materi[] = [
   {
@@ -53,7 +54,7 @@ export const MATERI: Materi[] = [
     summary: 'Arti persen, hubungannya dengan pecahan, dan contoh persen dalam kehidupan sehari-hari.',
     cardId: 'jajanan-ubah-persen',
     pdf: '/assets/materi/materi-4-pecahan-ke-persen.pdf',
-    pages: 7,
+    pages: 8,
   },
   {
     slug: 'mengurutkan-pecahan',
@@ -62,7 +63,7 @@ export const MATERI: Materi[] = [
     summary: 'Mengurutkan, membandingkan, dan mengubah bentuk pecahan lewat kue lapis, jenang, dan serabi.',
     cardId: 'pizza-urut-campuran',
     pdf: '/assets/materi/materi-5-mengurutkan-pecahan.pdf',
-    pages: 2,
+    pages: 4,
   },
   {
     slug: 'operasi-hitung-pecahan',

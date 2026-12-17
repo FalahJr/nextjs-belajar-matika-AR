@@ -30,7 +30,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-indigo-900 py-4 text-center text-xs text-indigo-300">
-        © {new Date().getFullYear()} BelajarMatika AR. Dibuat untuk pembelajaran matematika SD.
+        © {new Date().getFullYear()} Arekmatika. Dibuat untuk pembelajaran matematika SD.
       </div>
     </footer>
   )

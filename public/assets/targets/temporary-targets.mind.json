@@ -3,9 +3,9 @@
   "set": "temporary",
   "mindUrl": "/assets/targets/temporary-targets.mind",
   "mindArVersion": "1.2.5",
-  "compiledAt": "2026-12-12T07:43:26.280Z",
-  "mindBytes": 4671915,
-  "mindSha256": "7233065b4fc9c7712287d0b3f9de0edd58a6106370ba6f5da534abf092ff6cea",
+  "compiledAt": "2026-12-17T06:58:10.436Z",
+  "mindBytes": 4676813,
+  "mindSha256": "0e128a0a38f79f3b46eae47a888d3daaceca21bbfd1af3c4a14cd8d0c3c3fe9c",
   "targets": [
     {
       "targetIndex": 0,
@@ -13,7 +13,7 @@
       "image": "/assets/targets/temporary/01-pizza-pecahan-biasa.png",
       "width": 1000,
       "height": 1545,
-      "sha256": "df92722b32b31429b107c5a4867ee77f33c78fef9096a0a53e34b6b36ec56dbb"
+      "sha256": "6640cc947dc81a655818c8414725d13631ab1d615ef473ec176361e2026e6cb5"
     },
     {
       "targetIndex": 1,
@@ -21,7 +21,7 @@
       "image": "/assets/targets/temporary/02-susu-pecahan-campuran.png",
       "width": 1000,
       "height": 1545,
-      "sha256": "1ad1ba716b3fe53f0ecf796c48efa74fb5fdb535d267614c4915fc5f33d209e4"
+      "sha256": "603fd57a70e1fb52c1c812d5ca79dc024f8fc1c14d9d9952d7a42565fe62c585"
     },
     {
       "targetIndex": 2,
@@ -29,7 +29,7 @@
       "image": "/assets/targets/temporary/03-piring-buah-desimal.png",
       "width": 1000,
       "height": 1545,
-      "sha256": "94b5c82a0a8e68d02253081abac34f44a60474c6b348ac0ca0a63f6a11d27520"
+      "sha256": "642c857b228db195f4d6bdeea5aba58995e4b33ced4d49249ee7160a247993de"
     },
     {
       "targetIndex": 3,
@@ -37,7 +37,7 @@
       "image": "/assets/targets/temporary/04-jajanan-ubah-persen.png",
       "width": 1000,
       "height": 1545,
-      "sha256": "2b091377745553bd80407e0d671b27eb62e451ef0f1c42fe01d7acde716ec67b"
+      "sha256": "54d98301b536b9fa339d75c852893fd4998bd1ff33e9c7f1eaea3947496dd95a"
     },
     {
       "targetIndex": 4,
@@ -45,7 +45,7 @@
       "image": "/assets/targets/temporary/05-pizza-urut-campuran.png",
       "width": 1000,
       "height": 1545,
-      "sha256": "a9440a6e9b5b60e91959403d56c4e25792d9e08942a6314de9c2952071138e86"
+      "sha256": "be761f644fa41e4eafd65a7b8b3c83cc79e001ab9c7ead4fce4220eca5a85f56"
     },
     {
       "targetIndex": 5,
@@ -53,7 +53,7 @@
       "image": "/assets/targets/temporary/06-kue-operasi-hitung.png",
       "width": 1000,
       "height": 1545,
-      "sha256": "14906589b19eebbdc0c6d2a407822df016ed691052e60ffc6599162243ad829b"
+      "sha256": "ed2fbe0faead750c12c5a8129174b016c296c02da21fb5b5d384291fff7e5938"
     }
   ]
 }

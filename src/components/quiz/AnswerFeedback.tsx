@@ -30,7 +30,7 @@ export function AnswerFeedback({ isCorrect, correctLabel, explanation, isLast, o
             : `Belum tepat, tidak apa-apa! Jawaban yang benar: ${correctLabel}.`}
         </span>
       </p>
-      {explanation && <p className="mt-1.5 text-sm font-medium text-slate-800">{explanation}</p>}
+      {explanation && <p className="mt-1.5 whitespace-pre-line text-sm font-medium text-slate-800">{explanation}</p>}
       <button
         type="button"
         onClick={onNext}

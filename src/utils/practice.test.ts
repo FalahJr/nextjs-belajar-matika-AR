@@ -11,29 +11,31 @@ import {
   validatePracticeQuestions,
 } from './practice'
 import { isShortAnswerCorrect, parseNumbers } from './shortAnswer'
+import { SHORT_QUESTIONS } from './__fixtures__/shortQuestions'
 
 const short = (id: string) => {
-  const q = Q.find((x) => x.id === id)
-  if (!q || q.kind !== 'short') throw new Error(`soal isian ${id} tidak ditemukan`)
+  const q = SHORT_QUESTIONS.find((x) => x.id === id)
+  if (!q) throw new Error(`soal isian ${id} tidak ditemukan`)
   return q satisfies PracticeShortQuestion
 }
 
 describe('data latihan soal', () => {
-  it('valid: 29 soal, Level 1 isian (10), Level 2 (9) dan Level 3 (10) pilihan ganda', () => {
+  it('valid: 35 soal pilihan ganda, Level 1 (10), Level 2 (15), Level 3 (10)', () => {
     expect(validatePracticeQuestions(Q)).toEqual([])
-    expect(Q).toHaveLength(29)
-    expect(Q.filter((q) => q.level === 'LOTS' && q.kind === 'short')).toHaveLength(10)
-    expect(Q.filter((q) => q.level === 'MOTS' && q.kind === 'choice')).toHaveLength(9)
+    expect(Q).toHaveLength(35)
+    expect(Q.filter((q) => q.level === 'LOTS' && q.kind === 'choice')).toHaveLength(10)
+    expect(Q.filter((q) => q.level === 'MOTS' && q.kind === 'choice')).toHaveLength(15)
     expect(Q.filter((q) => q.level === 'HOTS' && q.kind === 'choice')).toHaveLength(10)
   })
 
   it('kunci pilihan ganda sesuai docx', () => {
     const keys = Q.flatMap((q) => (q.kind === 'choice' ? [q.correctAnswer] : [])).join('')
-    // Level 2: a c b c b c a b c — Level 3: B A B B B C A C A A
-    expect(keys).toBe('ACBCBCABC' + 'BABBBCACAA')
+    // Level 1: B C A D B C A D B C — Level 2: a c b c b c a b c c d c c d d — Level 3: B A B B B C A C A A
+    expect(keys).toBe('BCADBCADBC' + 'ACBCBCABCCDCCDD' + 'BABBBCACAA')
   })
 
-  it('validator mendeteksi data rusak', () => {
+  it('validator: soal isian contoh valid, data rusak terdeteksi', () => {
+    expect(validatePracticeQuestions(SHORT_QUESTIONS)).toEqual([])
     const noRule = { ...short('latihan-1-1'), accept: {} }
     expect(validatePracticeQuestions([noRule]).length).toBeGreaterThan(0)
     expect(validatePracticeQuestions([Q[0], Q[0]]).length).toBeGreaterThan(0)
@@ -54,7 +56,7 @@ describe('parseNumbers', () => {
   })
 })
 
-describe('isShortAnswerCorrect (Level 1)', () => {
+describe('isShortAnswerCorrect (soal isian contoh)', () => {
   const cases: [id: string, right: string[], wrong: string[]][] = [
     ['latihan-1-1', ['1/8', ' 1 / 8 ', '1/8 bagian', '2/16'], ['0,125', '8/1', '1/7', '']],
     [
@@ -86,17 +88,17 @@ describe('isShortAnswerCorrect (Level 1)', () => {
 describe('sesi latihan', () => {
   it('menolak jawaban kosong, ganda, dan untuk soal yang bukan soal aktif', () => {
     expect(answerPractice(INITIAL_PRACTICE_STATE, Q, Q[0].id, '   ')).toBe(INITIAL_PRACTICE_STATE)
-    expect(answerPractice(INITIAL_PRACTICE_STATE, Q, Q[5].id, '1/8')).toBe(INITIAL_PRACTICE_STATE)
-    const s = answerPractice(INITIAL_PRACTICE_STATE, Q, Q[0].id, '1/8')
-    expect(answerPractice(s, Q, Q[0].id, '9/9')).toBe(s)
-    expect(s.answers[Q[0].id]).toBe('1/8')
+    expect(answerPractice(INITIAL_PRACTICE_STATE, Q, Q[5].id, 'B')).toBe(INITIAL_PRACTICE_STATE)
+    const s = answerPractice(INITIAL_PRACTICE_STATE, Q, Q[0].id, 'B')
+    expect(answerPractice(s, Q, Q[0].id, 'A')).toBe(s)
+    expect(s.answers[Q[0].id]).toBe('B')
   })
 
   it('tidak bisa lanjut sebelum soal dijawab', () => {
     expect(advancePractice(INITIAL_PRACTICE_STATE, Q)).toBe(INITIAL_PRACTICE_STATE)
   })
 
-  it('menyelesaikan 29 soal dan menghitung nilai (campuran isian dan pilihan ganda)', () => {
+  it('menyelesaikan 35 soal dan menghitung nilai', () => {
     let s = INITIAL_PRACTICE_STATE
     Q.forEach((q, i) => {
       expect(isPracticeFinished(s, Q)).toBe(false)
@@ -106,17 +108,16 @@ describe('sesi latihan', () => {
       s = advancePractice(s, Q)
     })
     expect(isPracticeFinished(s, Q)).toBe(true)
-    // Soal isian dijawab dengan teks kunci apa adanya, jadi kunci berbentuk kalimat/gabungan harus ikut lolos.
-    expect(summarizePractice(Q, s.answers)).toEqual({ correct: 20, total: 29, score: 69 })
+    expect(summarizePractice(Q, s.answers)).toEqual({ correct: 20, total: 35, score: 57 })
   })
 
   it('kunci jawaban yang tampil (answer) selalu diterima pemeriksa', () => {
-    for (const q of Q.filter((x) => x.kind === 'short')) {
+    for (const q of SHORT_QUESTIONS) {
       expect(isPracticeCorrect(q, q.answer), q.id).toBe(true)
     }
   })
 
   it('soal belum dijawab dihitung salah', () => {
-    expect(summarizePractice(Q, {})).toEqual({ correct: 0, total: 29, score: 0 })
+    expect(summarizePractice(Q, {})).toEqual({ correct: 0, total: 35, score: 0 })
   })
 })

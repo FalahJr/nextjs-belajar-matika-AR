@@ -3,9 +3,9 @@ export function About() {
     <section id="tentang" aria-labelledby="judul-tentang" className="scroll-mt-20 bg-indigo-600 py-12 text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-2">
         <div>
-          <h2 id="judul-tentang" className="text-3xl font-black">Tentang BelajarMatika AR</h2>
+          <h2 id="judul-tentang" className="text-3xl font-black">Tentang Arekmatika</h2>
           <p className="mt-3 font-medium leading-relaxed text-indigo-100">
-            BelajarMatika AR adalah website belajar matematika untuk siswa Sekolah Dasar. Website ini
+            Arekmatika adalah website belajar matematika untuk siswa Sekolah Dasar. Website ini
             menghubungkan kartu cetak dengan objek 3D melalui Augmented Reality (AR), lalu mengajak
             siswa menjawab soal pilihan ganda tentang materi pada kartu tersebut.
           </p>

@@ -1,6 +1,6 @@
 # nextjs-belajar-matika-AR
 
-BelajarMatika AR — website pembelajaran Matematika (pecahan) siswa SD berbasis Augmented Reality.
+Arekmatika (https://arekmatika.web.id) — website pembelajaran Matematika (pecahan) siswa SD berbasis Augmented Reality.
 React + TypeScript + Vite, MindAR (image tracking) + Three.js.
 
 ```bash

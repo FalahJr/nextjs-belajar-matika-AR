@@ -150,6 +150,44 @@ function texture(g, rand, x, y, w, h, colors, count) {
   }
 }
 
+/** Simbol Arekmatika (sama dengan public/favicon.svg, ruang 64 × 64) digambar di (x, y) berukuran size. */
+function logoMark(g, x, y, size) {
+  g.save()
+  g.translate(x, y)
+  g.scale(size / 64, size / 64)
+  const bg = g.createLinearGradient(0, 0, 64, 64)
+  bg.addColorStop(0, '#6366f1')
+  bg.addColorStop(1, '#7c3aed')
+  roundRect(g, 0, 0, 64, 64, 18)
+  g.fillStyle = bg
+  g.fill()
+  const wedge = (cx, cy, a0, fill) => {
+    g.beginPath()
+    g.moveTo(cx, cy)
+    g.arc(cx, cy, 15, a0, a0 + Math.PI / 2)
+    g.closePath()
+    g.fillStyle = fill
+    g.fill()
+    g.lineWidth = 2
+    g.lineJoin = 'round'
+    g.strokeStyle = '#ffffff'
+    g.stroke()
+  }
+  wedge(28, 36, Math.PI, '#fbbf24')
+  wedge(28, 36, Math.PI / 2, '#fb7185')
+  wedge(28, 36, 0, '#2dd4bf')
+  wedge(32, 32, -Math.PI / 2, '#fde68a')
+  g.beginPath()
+  g.moveTo(52, 7)
+  g.quadraticCurveTo(53, 11.5, 57, 12)
+  g.quadraticCurveTo(53, 12.5, 52, 17)
+  g.quadraticCurveTo(51, 12.5, 47, 12)
+  g.quadraticCurveTo(51, 11.5, 52, 7)
+  g.fillStyle = '#ffffff'
+  g.fill()
+  g.restore()
+}
+
 /**
  * @param {object} o
  * @param {'top'|'bottom'} o.header  posisi pita identitas aplikasi
@@ -169,17 +207,15 @@ function chrome(g, { seed, number, kind, title, titleY, accent, tints, header, l
   texture(g, rand, 30, hy, W - 60, 120, tints, 90)
   g.restore()
   const lx = logo === 'left' ? 52 : W - 136
-  g.fillStyle = '#4f46e5'
-  roundRect(g, lx, hy + 18, 84, 84, 22)
-  g.fill()
+  logoMark(g, lx, hy + 18, 84)
+  roundRect(g, lx, hy + 18, 84, 84, 23)
   g.lineWidth = 5
   g.strokeStyle = '#ffffff'
   g.stroke()
-  text(g, '½', lx + 42, hy + 62, { size: 60, color: '#fcd34d' })
   const tx = logo === 'left' ? 160 : W - 160
   const align = logo === 'left' ? 'left' : 'right'
   const ink = { color: '#ffffff', align, stroke: '#1e1b4b', strokeWidth: 8 }
-  text(g, 'BelajarMatika AR', tx, hy + 46, { size: 42, ...ink })
+  text(g, 'Arekmatika', tx, hy + 46, { size: 42, ...ink })
   text(g, `KARTU ${number} · ${kind}`, tx, hy + 92, { size: 26, ...ink, strokeWidth: 6 })
 
   // Judul materi
@@ -1312,7 +1348,7 @@ async function writePrintSheet(files, outFile) {
       g.textBaseline = 'top'
       const lines = [
         'Kartu target SEMENTARA',
-        'BelajarMatika AR',
+        'Arekmatika',
         '',
         '• Ukuran kartu 5,5 × 8,5 cm (seukuran KTP).',
         '• Cetak di art paper doff/matte, skala 100% ("Actual size", bukan "Fit").',
